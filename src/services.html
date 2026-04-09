@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - ORBITR</title>
+    <meta name="description" content="Our core services: SEO & Organic Visibility, Paid Media Capture, AI Search Optimization (GEO), and Marketing Attribution for measurable B2B growth.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .services-hero {
+            padding: var(--space-4xl) 0 var(--space-3xl);
+            text-align: center;
+        }
+        
+        .services-hero h1 {
+            font-size: var(--text-5xl);
+            font-weight: var(--weight-bold);
+            margin-bottom: var(--space-lg);
+            line-height: var(--leading-tight);
+        }
+        
+        .services-hero .lead {
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+            max-width: 1040px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .service-card {
+            background: linear-gradient(165deg, #F8F9FF 0%, #FFFFFF 45%, #F5F7FF 100%);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            border: 1px solid rgba(63, 81, 181, 0.18);
+            box-shadow: 0 4px 24px rgba(10, 14, 39, 0.06);
+            transition: var(--transition-orbital);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(63, 81, 181, 0.45);
+            box-shadow: 0 20px 48px rgba(26, 35, 126, 0.14);
+        }
+        
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at top right, rgba(63, 81, 181, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+        
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            background: #0A0E27;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-bold);
+            color: #E8EAF6;
+            letter-spacing: 0.04em;
+        }
+        
+        .service-card h3 {
+            font-size: var(--text-xl);
+            font-weight: var(--weight-semibold);
+            margin-bottom: var(--space-sm);
+            line-height: var(--leading-tight);
+        }
+        
+        .service-card p {
+            line-height: var(--leading-relaxed);
+            margin-bottom: var(--space-md);
+            font-size: var(--text-sm);
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .service-features li {
+            padding: var(--space-xs) 0;
+            position: relative;
+            padding-left: var(--space-lg);
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-orbital-blue);
+            font-weight: var(--weight-bold);
+        }
+        
+        .process-overview {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+        
+        .process-overview h2 {
+            font-size: var(--text-4xl);
+            font-weight: var(--weight-bold);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+        
+        .process-step {
+            text-align: center;
+        }
+        
+        .process-number {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-cosmic);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            font-weight: var(--weight-bold);
+            font-size: var(--text-lg);
+            color: var(--color-pure-white);
+        }
+        
+        .process-step h4 {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-semibold);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: var(--space-4xl) 0;
+        }
+        
+        .cta-section h2 {
+            font-size: var(--text-3xl);
+            font-weight: var(--weight-bold);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .cta-section p {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-xl);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .services-hero h1 {
+                font-size: var(--text-3xl);
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER START -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="flex-between">
+                <a href="/" class="logo">ORBITR</a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/system">Our System</a>
+                    <a href="/services">Services</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" id="nav-case-studies-btn">Case studies</button>
+                        <div class="nav-dropdown-menu" role="menu" aria-labelledby="nav-case-studies-btn">
+                            <a href="/case-study-fusion-tech" role="menuitem">Fusion Tech</a>
+                            <a href="/case-study-ipse" role="menuitem">IPSE</a>
+                            <a href="/case-study-vollrath" role="menuitem">Vollrath</a>
+                        </div>
+                    </div>
+                    <a href="/team">Team</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+            
+            <div class="mobile-nav">
+                <a href="/">Home</a>
+                <a href="/system">Our System</a>
+                <a href="/services">Services</a>
+                <span class="mobile-nav-group-label">Case studies</span>
+                <a href="/case-study-fusion-tech" class="mobile-nav-sublink">Fusion Tech</a>
+                <a href="/case-study-ipse" class="mobile-nav-sublink">IPSE</a>
+                <a href="/case-study-vollrath" class="mobile-nav-sublink">Vollrath</a>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </div>
+    </header>
+    <!-- HEADER END -->
+
+    <main>
+        <section class="services-hero fade-in" style="background: linear-gradient(135deg, #0A0E27 0%, #1B2951 50%, #3F51B5 100%); color: #C5CAE9;">
+            <div class="container">
+                <h1 style="color: #FFFFFF;">Our Core Services</h1>
+                <p class="lead" style="color: #C5CAE9;">Integrated marketing solutions that drive measurable growth through precise tracking, strategic optimization, and data-driven insights.</p>
+            </div>
+        </section>
+
+        <section class="section fade-in" style="background: #FFFFFF; color: #37474F;">
+            <div class="container">
+                <div class="services-grid">
+                    <div class="service-card fade-left">
+                        <div class="service-icon">01</div>
+                        <h3 style="color: #0A0E27;">SEO & Organic Visibility</h3>
+                        <p>Build long-term organic search presence that captures high-intent traffic and establishes domain authority in your market.</p>
+                        <ul class="service-features">
+                            <li>Technical SEO audits and optimization</li>
+                            <li>Strategic content planning and creation</li>
+                            <li>Keyword research and competitive analysis</li>
+                            <li>Local search optimization</li>
+                            <li>Performance tracking and reporting</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card fade-right">
+                        <div class="service-icon">02</div>
+                        <h3 style="color: #0A0E27;">Paid Media Capture</h3>
+                        <p>Precision-targeted campaigns across Google Ads, Meta, and LinkedIn that maximize ROI and capture ready-to-buy prospects.</p>
+                        <ul class="service-features">
+                            <li>Google Ads campaign management</li>
+                            <li>Meta advertising optimization</li>
+                            <li>LinkedIn B2B targeting</li>
+                            <li>Landing page optimization</li>
+                            <li>Budget allocation and scaling</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card fade-left">
+                        <div class="service-icon">03</div>
+                        <h3 style="color: #0A0E27;">AI Search Optimization (GEO)</h3>
+                        <p>Future-proof your business with optimization for generative AI platforms and voice search technologies.</p>
+                        <ul class="service-features">
+                            <li>Generative Engine Optimization</li>
+                            <li>AI-ready content structuring</li>
+                            <li>Voice search optimization</li>
+                            <li>Schema markup implementation</li>
+                            <li>Featured snippet targeting</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card fade-right">
+                        <div class="service-icon">04</div>
+                        <h3 style="color: #0A0E27;">Marketing Attribution</h3>
+                        <p>Clean, accurate tracking that connects every marketing dollar to pipeline and revenue outcomes with full transparency.</p>
+                        <ul class="service-features">
+                            <li>Multi-touch attribution setup</li>
+                            <li>Conversion tracking implementation</li>
+                            <li>Revenue reporting dashboards</li>
+                            <li>Marketing-sales alignment</li>
+                            <li>ROI measurement and optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in" style="background: #E8EAF6; color: #37474F;">
+            <div class="container">
+                <div class="process-overview">
+                    <h2 style="color: #0A0E27;">Our Proven Process</h2>
+                    <p class="lead">Every engagement follows our systematic approach to ensure measurable results and long-term growth.</p>
+                </div>
+                
+                <div class="process-grid">
+                    <div class="process-step fade-in">
+                        <div class="process-number">1</div>
+                        <h4 style="color: #0A0E27;">Audit & Assessment</h4>
+                        <p>Comprehensive analysis of your current marketing stack, identifying gaps and opportunities for immediate improvement.</p>
+                    </div>
+                    
+                    <div class="process-step fade-in">
+                        <div class="process-number">2</div>
+                        <h4 style="color: #0A0E27;">Strategy Development</h4>
+                        <p>Custom roadmap that aligns SEO, paid media, and attribution into a cohesive growth system tailored to your business.</p>
+                    </div>
+                    
+                    <div class="process-step fade-in">
+                        <div class="process-number">3</div>
+                        <h4 style="color: #0A0E27;">Implementation</h4>
+                        <p>Systematic execution of tracking, campaigns, and optimization initiatives with regular progress updates and refinements.</p>
+                    </div>
+                    
+                    <div class="process-step fade-in">
+                        <div class="process-number">4</div>
+                        <h4 style="color: #0A0E27;">Optimization & Scale</h4>
+                        <p>Continuous testing, refinement, and scaling based on performance data to maximize ROI and sustainable growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section fade-in" style="background: #FFFFFF; color: #37474F;">
+            <div class="container">
+                <h2 style="color: #0A0E27;">Ready to Transform Your Marketing?</h2>
+                <p style="color: #546E7A;">Let's discuss how our integrated approach can drive measurable growth for your B2B business.</p>
+                <a href="/contact" class="btn btn-primary">Schedule a Consultation</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER START -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 style="color: #FFFFFF; margin-bottom: var(--space-lg);">ORBITR</h4>
+                    <p style="color: #C5CAE9; margin-bottom: var(--space-lg);">Turning B2B marketing into measurable growth through integrated systems and precise attribution.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Services</h5>
+                    <a href="/system">Our System</a>
+                    <a href="/services">All Services</a>
+                    <a href="/case-study-fusion-tech">Fusion Tech</a>
+                    <a href="/case-study-ipse">IPSE</a>
+                    <a href="/case-study-vollrath">Vollrath</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Company</h5>
+                    <a href="/team">Team</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                
+                <div>
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Connect</h5>
+                    <p style="color: #C5CAE9; margin-bottom: var(--space-sm);">
+                        <a href="mailto:nick.anton24@gmail.com" style="color: #C5CAE9;">nick.anton24@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="divider" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);"></div>
+            
+            <div class="flex-between" style="flex-direction: column; gap: var(--space-md); text-align: center;">
+                <p class="text-small" style="color: #9FA8DA;">© 2024 ORBITR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var allAnimated = document.querySelectorAll('.fade-in, .fade-left, .fade-right');
+        allAnimated.forEach(function(el) { el.classList.add('visible'); });
+
+        if ('IntersectionObserver' in window) {
+            var belowFold = [];
+            allAnimated.forEach(function(el) {
+                if (el.getBoundingClientRect().top > window.innerHeight) {
+                    el.classList.remove('visible');
+                    belowFold.push(el);
+                }
+            });
+            if (belowFold.length > 0) {
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                belowFold.forEach(function(el) { observer.observe(el); });
+            }
+        }
+
+        var toggle = document.querySelector('.mobile-menu-toggle');
+        var mobileNav = document.querySelector('.mobile-nav');
+        if (toggle && mobileNav) {
+            toggle.addEventListener('click', function() { mobileNav.classList.toggle('open'); });
+        }
+
+        var header = document.querySelector('.site-header');
+        if (header) {
+            window.addEventListener('scroll', function() {
+                header.classList.toggle('scrolled', window.scrollY > 10);
+            });
+        }
+    });
+    </script>
+<script src="site-enhancements.js" defer></script>
+</body>
+</html>

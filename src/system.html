@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our System - ORBITR</title>
+    <meta name="description" content="The Digital Growth System: Identify, Build, Capture, Compound, Deliver. Transform B2B marketing into measurable revenue growth.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+    .system-hero {
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        padding: var(--space-3xl) 0 var(--space-2xl);
+        background: linear-gradient(135deg, #0A0E27 0%, #1B2951 50%, #3F51B5 100%);
+        color: #C5CAE9;
+    }
+
+    .system-hero .orb-continuous-ambient {
+        z-index: 2;
+    }
+
+    .system-hero .container {
+        position: relative;
+        z-index: 3;
+    }
+
+    .system-hero h1 {
+        font-size: var(--text-5xl);
+        font-weight: var(--weight-bold);
+        margin-bottom: var(--space-md);
+        color: #FFFFFF;
+    }
+    
+    .system-hero .lead {
+        max-width: 560px;
+        margin: 0 auto;
+        color: #E8EAF6;
+    }
+    
+    .section-tight {
+        padding-top: var(--space-2xl);
+        padding-bottom: var(--space-2xl);
+    }
+    
+    .system-flow-section {
+        padding-top: var(--space-5xl);
+        padding-bottom: var(--space-5xl);
+        background: #FAFBFF;
+        border-bottom: 1px solid rgba(63, 81, 181, 0.1);
+    }
+    
+    .system-why-section {
+        padding-top: var(--space-5xl);
+        padding-bottom: var(--space-5xl);
+        background: linear-gradient(175deg, #D8E8F5 0%, #E8F2FF 38%, #EEF5FB 100%);
+        color: #37474F;
+    }
+    
+    .system-why-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+    }
+    
+    .system-why-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3xl);
+        align-items: stretch;
+    }
+    
+    .system-why-copy {
+        background: #FFFFFF;
+        border-radius: var(--radius-xl);
+        padding: var(--space-3xl);
+        border: 1px solid rgba(63, 81, 181, 0.12);
+        box-shadow: 0 16px 48px rgba(10, 14, 39, 0.06);
+    }
+    
+    .system-why-copy h2 {
+        font-size: var(--text-3xl);
+        color: #0A0E27;
+        margin: 0 0 var(--space-md);
+        line-height: var(--leading-tight);
+    }
+    
+    .system-why-copy .lead-text {
+        margin: 0 0 var(--space-xl);
+        color: #546E7A;
+        font-size: var(--text-base);
+        line-height: var(--leading-relaxed);
+    }
+    
+    .system-why-copy ul {
+        margin: 0;
+        padding-left: 1.2rem;
+        color: #455A64;
+        font-size: var(--text-base);
+        line-height: 1.7;
+    }
+    
+    .system-why-copy li {
+        margin-bottom: var(--space-md);
+    }
+    
+    .system-why-copy li:last-child {
+        margin-bottom: 0;
+    }
+    
+    .system-why-visual-wrap {
+        display: flex;
+        align-items: stretch;
+    }
+    
+    .system-phase-section {
+        padding-top: var(--space-4xl);
+        padding-bottom: var(--space-4xl);
+    }
+    
+    .system-cta-section {
+        padding-top: var(--space-4xl);
+        padding-bottom: var(--space-4xl);
+    }
+    
+    .roadmap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0;
+        list-style: none;
+    }
+    
+    .roadmap li {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: var(--space-lg);
+        align-items: start;
+        position: relative;
+        padding-bottom: var(--space-xl);
+    }
+    
+    .roadmap li:last-child {
+        padding-bottom: 0;
+    }
+    
+    .roadmap li::before {
+        content: '';
+        position: absolute;
+        left: 23px;
+        top: 48px;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, #3F51B5, rgba(63, 81, 181, 0.15));
+    }
+    
+    .roadmap li:last-child::before {
+        display: none;
+    }
+    
+    .roadmap-node {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3F51B5, #5C6BC0);
+        color: #FFFFFF;
+        font-family: var(--font-display);
+        font-weight: var(--weight-bold);
+        font-size: var(--text-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px rgba(63, 81, 181, 0.35);
+        z-index: 1;
+    }
+    
+    .roadmap-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(63, 81, 181, 0.15);
+        border-radius: var(--radius-xl);
+        padding: var(--space-lg) var(--space-xl);
+        box-shadow: 0 8px 32px rgba(10, 14, 39, 0.06);
+    }
+    
+    .roadmap-card h3 {
+        font-size: var(--text-lg);
+        color: #0A0E27;
+        margin: 0 0 var(--space-xs);
+    }
+    
+    .roadmap-card p {
+        margin: 0;
+        font-size: var(--text-sm);
+        color: #37474F;
+        line-height: var(--leading-relaxed);
+    }
+    
+    .system-why-section .impact-visual {
+        margin: 0;
+        flex: 1;
+        min-height: 280px;
+        height: auto;
+    }
+    
+    .impact-visual {
+        position: relative;
+        height: 200px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(232, 242, 255, 0.6) 100%);
+        border-radius: var(--radius-xl);
+        margin: var(--space-lg) 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 1px solid rgba(63, 81, 181, 0.15);
+        box-shadow: 0 12px 40px rgba(10, 14, 39, 0.07);
+    }
+    
+    .growth-curve {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300'%3E%3Cpath d='M50 250 Q200 200 350 150 T650 50' stroke='%233F51B5' stroke-width='3' fill='none' opacity='0.8'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    
+    .impact-text {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #0A0E27;
+    }
+    
+    .impact-text h3 {
+        font-size: var(--text-2xl);
+        margin-bottom: var(--space-xs);
+    }
+    
+    .impact-text p {
+        font-size: var(--text-sm);
+        margin: 0;
+        color: #37474F;
+    }
+    
+    .cta-section {
+        text-align: center;
+        padding: var(--space-3xl) 0;
+    }
+    
+    @media (max-width: 768px) {
+        .system-hero h1 {
+            font-size: var(--text-4xl);
+        }
+        
+        .system-why-grid {
+            grid-template-columns: 1fr;
+            gap: var(--space-2xl);
+        }
+        
+        .system-why-copy {
+            padding: var(--space-2xl);
+        }
+        
+        .system-why-section .impact-visual {
+            min-height: 220px;
+        }
+    }
+    </style>
+</head>
+<body>
+
+<!-- HEADER START -->
+<header class="site-header">
+    <div class="container">
+        <nav class="flex-between">
+            <a href="/" class="logo">ORBITR</a>
+            
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/system">Our System</a>
+                <a href="/services">Services</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" id="nav-case-studies-btn">Case studies</button>
+                    <div class="nav-dropdown-menu" role="menu" aria-labelledby="nav-case-studies-btn">
+                        <a href="/case-study-fusion-tech" role="menuitem">Fusion Tech</a>
+                        <a href="/case-study-ipse" role="menuitem">IPSE</a>
+                        <a href="/case-study-vollrath" role="menuitem">Vollrath</a>
+                    </div>
+                </div>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+        
+        <div class="mobile-nav">
+            <a href="/">Home</a>
+            <a href="/system">Our System</a>
+            <a href="/services">Services</a>
+            <span class="mobile-nav-group-label">Case studies</span>
+            <a href="/case-study-fusion-tech" class="mobile-nav-sublink">Fusion Tech</a>
+            <a href="/case-study-ipse" class="mobile-nav-sublink">IPSE</a>
+            <a href="/case-study-vollrath" class="mobile-nav-sublink">Vollrath</a>
+            <a href="/team">Team</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </div>
+</header>
+<!-- HEADER END -->
+
+<main>
+    <section class="system-hero">
+        <div class="orb-continuous-ambient" aria-hidden="true"></div>
+        <div class="container fade-in">
+            <h1>The Digital Growth System</h1>
+            <p class="lead">Five phases that stack into a predictable revenue engine — each step unlocks the next.</p>
+        </div>
+    </section>
+
+    <section class="section system-flow-section fade-in" style="color: #37474F;">
+        <div class="container">
+            <h2 style="color: #0A0E27; text-align: center; margin-bottom: var(--space-sm); font-size: var(--text-3xl);">How the system flows</h2>
+            <p style="text-align: center; max-width: 520px; margin: 0 auto var(--space-3xl); font-size: var(--text-base); color: #546E7A; line-height: var(--leading-relaxed);">From first audit to scaled campaigns — one roadmap, no guesswork.</p>
+            <ol class="roadmap">
+                <li class="fade-left">
+                    <span class="roadmap-node" aria-hidden="true">1</span>
+                    <div class="roadmap-card">
+                        <h3>Identify</h3>
+                        <p>Map the highest-impact opportunities across organic search, AI surfaces, and paid media before you spend.</p>
+                    </div>
+                </li>
+                <li class="fade-left">
+                    <span class="roadmap-node" aria-hidden="true">2</span>
+                    <div class="roadmap-card">
+                        <h3>Build</h3>
+                        <p>Put conversion tracking and attribution in place so every channel reports to the same truth.</p>
+                    </div>
+                </li>
+                <li class="fade-in">
+                    <span class="roadmap-node" aria-hidden="true">3</span>
+                    <div class="roadmap-card">
+                        <h3>Capture</h3>
+                        <p>Turn high-intent demand into pipeline with aligned landing experiences and clear next steps.</p>
+                    </div>
+                </li>
+                <li class="fade-right">
+                    <span class="roadmap-node" aria-hidden="true">4</span>
+                    <div class="roadmap-card">
+                        <h3>Compound</h3>
+                        <p>Stack SEO, GEO, and paid so visibility and learnings reinforce each other over quarters, not weeks.</p>
+                    </div>
+                </li>
+                <li class="fade-right">
+                    <span class="roadmap-node" aria-hidden="true">5</span>
+                    <div class="roadmap-card">
+                        <h3>Deliver</h3>
+                        <p>Report revenue-backed outcomes and reinvest where the data says you win — that closes the loop.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section system-why-section fade-in">
+        <div class="container">
+            <div class="system-why-inner">
+                <div class="system-why-grid">
+                    <div class="system-why-copy fade-left">
+                        <h2>Why order matters</h2>
+                        <p class="lead-text">Skip a phase and you optimize blind: wrong targets, messy data, or growth that resets every quarter. The system only compounds when the sequence holds.</p>
+                        <ul>
+                            <li>No clear <strong>Identify</strong> → budget on low-impact channels.</li>
+                            <li>No solid <strong>Build</strong> → you cannot trust the dashboard.</li>
+                            <li>No <strong>Compound</strong> → you chase short spikes instead of durable demand.</li>
+                        </ul>
+                    </div>
+                    <div class="system-why-visual-wrap fade-right">
+                        <div class="impact-visual">
+                            <div class="growth-curve"></div>
+                            <div class="impact-text">
+                                <h3>Compounding impact</h3>
+                                <p>Each phase multiplies the next</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section system-phase-section fade-in" style="background: #E8EAF6; color: #37474F;">
+        <div class="container">
+            <p style="text-align: center; font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: #5C6BC0; margin-bottom: var(--space-sm);">Typical timeline</p>
+            <h2 style="text-align: center; color: #0A0E27; font-size: var(--text-2xl); margin: 0 0 var(--space-2xl);">From kickoff to scale</h2>
+            <div class="grid-3" style="gap: var(--space-xl);">
+                <div class="card fade-left" style="padding: var(--space-xl); background: #FFFFFF; border: 1px solid rgba(63, 81, 181, 0.1);">
+                    <h3 style="color: #0A0E27; margin-bottom: var(--space-sm); font-size: var(--text-lg);">Month 1–2 · Foundation</h3>
+                    <p style="font-size: var(--text-sm); margin: 0; color: #546E7A; line-height: var(--leading-relaxed);">Audit, tracking, baselines — quick wins first.</p>
+                </div>
+                <div class="card fade-in" style="padding: var(--space-xl); background: #FFFFFF; border: 1px solid rgba(63, 81, 181, 0.1);">
+                    <h3 style="color: #0A0E27; margin-bottom: var(--space-sm); font-size: var(--text-lg);">Month 3–6 · Growth</h3>
+                    <p style="font-size: var(--text-sm); margin: 0; color: #546E7A; line-height: var(--leading-relaxed);">Integrated campaigns and demand capture in parallel.</p>
+                </div>
+                <div class="card fade-right" style="padding: var(--space-xl); background: #FFFFFF; border: 1px solid rgba(63, 81, 181, 0.1);">
+                    <h3 style="color: #0A0E27; margin-bottom: var(--space-sm); font-size: var(--text-lg);">Month 6+ · Scale</h3>
+                    <p style="font-size: var(--text-sm); margin: 0; color: #546E7A; line-height: var(--leading-relaxed);">Compound channels; scale what attribution proves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section system-cta-section fade-in" style="background: #FFFFFF; color: #37474F;">
+        <div class="container">
+            <h2 style="color: #0A0E27; margin-bottom: var(--space-lg);">Ready to Build Your Growth System?</h2>
+            <p class="lead" style="margin-bottom: var(--space-xl); max-width: 500px; margin-left: auto; margin-right: auto; color: #546E7A;">Let's audit your current marketing infrastructure and identify the highest-impact opportunities for growth.</p>
+            <div style="display: flex; gap: var(--space-lg); justify-content: center; flex-wrap: wrap;">
+                <a href="/contact" class="btn btn-primary">Schedule Strategy Call</a>
+                <a href="/#case-selector" class="btn btn-outline">See Results</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER START -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4 style="color: #FFFFFF; margin-bottom: var(--space-lg);">ORBITR</h4>
+                <p style="color: #C5CAE9; margin-bottom: var(--space-lg);">Turning B2B marketing into measurable growth through integrated systems and precise attribution.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Services</h5>
+                <a href="/system">Our System</a>
+                <a href="/services">All Services</a>
+                <a href="/case-study-fusion-tech">Fusion Tech</a>
+                <a href="/case-study-ipse">IPSE</a>
+                <a href="/case-study-vollrath">Vollrath</a>
+            </div>
+            
+            <div class="footer-links">
+                <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Company</h5>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+            
+            <div>
+                <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Connect</h5>
+                <p style="color: #C5CAE9; margin-bottom: var(--space-sm);">
+                    <a href="mailto:nick.anton24@gmail.com" style="color: #C5CAE9;">nick.anton24@gmail.com</a>
+                </p>
+            </div>
+        </div>
+        
+        <div class="divider" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);"></div>
+        
+        <div class="flex-between" style="flex-direction: column; gap: var(--space-md); text-align: center;">
+            <p class="text-small" style="color: #9FA8DA;">© 2024 ORBITR. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<!-- FOOTER END -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var allAnimated = document.querySelectorAll('.fade-in, .fade-left, .fade-right');
+  allAnimated.forEach(function(el) { el.classList.add('visible'); });
+
+  if ('IntersectionObserver' in window) {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    allAnimated.forEach(function(el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.remove('visible');
+      }
+    });
+    if (!reduceMotion) {
+      // Positive rootMargin expands the root so elements stay "in view" longer — avoids hiding too early.
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          var show = entry.isIntersecting && entry.intersectionRatio >= 0.08;
+          if (show) {
+            entry.target.classList.add('visible');
+          } else {
+            entry.target.classList.remove('visible');
+          }
+        });
+      }, {
+        rootMargin: '14% 0px 20% 0px',
+        threshold: [0, 0.04, 0.08, 0.12, 0.2, 0.35]
+      });
+      allAnimated.forEach(function(el) { observer.observe(el); });
+    }
+  }
+
+  var toggle = document.querySelector('.mobile-menu-toggle');
+  var mobileNav = document.querySelector('.mobile-nav');
+  if (toggle && mobileNav) {
+    toggle.addEventListener('click', function() { mobileNav.classList.toggle('open'); });
+  }
+
+  var header = document.querySelector('.site-header');
+  if (header) {
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  }
+});
+</script>
+<script src="site-enhancements.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team - ORBITR</title>
+    <meta name="description" content="Meet the team behind ORBITR - Nick Anton and Otto Ives, bringing expertise in B2B marketing, SEO, and growth attribution.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+    .team-hero {
+        padding: var(--space-4xl) 0 var(--space-3xl);
+        text-align: center;
+        background: linear-gradient(135deg, #0A0E27 0%, #1B2951 50%, #3F51B5 100%);
+        color: #C5CAE9;
+    }
+
+    .team-hero h1 {
+        font-size: var(--text-5xl);
+        font-weight: var(--weight-bold);
+        margin-bottom: var(--space-lg);
+        line-height: var(--leading-tight);
+        color: #FFFFFF;
+    }
+
+    .team-hero .lead {
+        max-width: 600px;
+        margin: 0 auto;
+        color: #C5CAE9;
+    }
+
+    .team-misty {
+        background: linear-gradient(165deg, #E8F2FF 0%, #DCEAF5 45%, #D0E3F0 100%);
+        color: #37474F;
+    }
+
+    .team-misty .member-info h2 {
+        color: #0A0E27;
+    }
+
+    .team-misty .member-title {
+        color: #3F51B5;
+        opacity: 1;
+    }
+
+    .team-misty .member-bio {
+        color: #455A64;
+    }
+
+    .team-members {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: calc(var(--space-4xl) + var(--space-2xl));
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .team-member {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: var(--space-3xl);
+        align-items: start;
+    }
+
+    .team-member:nth-child(even) {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .team-member:nth-child(even) .member-info {
+        order: -1;
+    }
+
+    .member-photo {
+        aspect-ratio: 4/5;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-orbital);
+    }
+
+    .member-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .member-info h2 {
+        font-size: var(--text-3xl);
+        font-weight: var(--weight-bold);
+        margin-bottom: var(--space-sm);
+        line-height: var(--leading-tight);
+    }
+
+    .member-title {
+        font-size: var(--text-lg);
+        font-weight: var(--weight-medium);
+        margin-bottom: var(--space-lg);
+        opacity: 0.8;
+    }
+
+    .member-bio {
+        font-size: var(--text-lg);
+        line-height: var(--leading-relaxed);
+        margin-bottom: var(--space-xl);
+    }
+
+    .linkedin-link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: var(--space-md) var(--space-lg);
+        background: var(--color-orbital-blue);
+        color: var(--color-pure-white);
+        text-decoration: none;
+        border-radius: var(--radius-md);
+        font-weight: var(--weight-medium);
+        transition: var(--transition-orbital);
+    }
+
+    .linkedin-link:hover {
+        background: var(--color-space-blue);
+        transform: translateY(-2px);
+    }
+
+    .cta-section {
+        text-align: center;
+        padding: var(--space-4xl) 0;
+    }
+
+    .cta-section h2 {
+        font-size: var(--text-4xl);
+        font-weight: var(--weight-bold);
+        margin-bottom: var(--space-lg);
+        line-height: var(--leading-tight);
+    }
+
+    .cta-section .lead {
+        max-width: 500px;
+        margin: 0 auto var(--space-xl);
+    }
+
+    @media (max-width: 768px) {
+        .team-hero h1 {
+            font-size: var(--text-4xl);
+        }
+
+        .team-member {
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+            text-align: center;
+        }
+
+        .team-member:nth-child(even) {
+            grid-template-columns: 1fr;
+        }
+
+        .team-member:nth-child(even) .member-info {
+            order: 0;
+        }
+
+        .member-photo {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: var(--text-3xl);
+        }
+    }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="flex-between">
+                <a href="/" class="logo">ORBITR</a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/system">Our System</a>
+                    <a href="/services">Services</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" id="nav-case-studies-btn">Case studies</button>
+                        <div class="nav-dropdown-menu" role="menu" aria-labelledby="nav-case-studies-btn">
+                            <a href="/case-study-fusion-tech" role="menuitem">Fusion Tech</a>
+                            <a href="/case-study-ipse" role="menuitem">IPSE</a>
+                            <a href="/case-study-vollrath" role="menuitem">Vollrath</a>
+                        </div>
+                    </div>
+                    <a href="/team">Team</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+            
+            <div class="mobile-nav">
+                <a href="/">Home</a>
+                <a href="/system">Our System</a>
+                <a href="/services">Services</a>
+                <span class="mobile-nav-group-label">Case studies</span>
+                <a href="/case-study-fusion-tech" class="mobile-nav-sublink">Fusion Tech</a>
+                <a href="/case-study-ipse" class="mobile-nav-sublink">IPSE</a>
+                <a href="/case-study-vollrath" class="mobile-nav-sublink">Vollrath</a>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section team-hero fade-in">
+            <div class="container">
+                <h1>Meet the Team</h1>
+                <p class="lead">The experts behind ORBITR's integrated marketing approach, bringing together decades of experience in B2B growth, data attribution, and digital strategy.</p>
+            </div>
+        </section>
+
+        <section class="section team-misty fade-in">
+            <div class="container">
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="https://placehold.co/400x500/3F51B5/FFFFFF?text=Nick+Anton" alt="Nick Anton - Founder of ORBITR">
+                        </div>
+                        <div class="member-info">
+                            <h2>Nick Anton</h2>
+                            <p class="member-title">Founder & Marketing Strategist</p>
+                            <p class="member-bio">Nick founded ORBITR with a vision to eliminate the guesswork from B2B marketing. He specializes in paid advertising across Meta and Google platforms, but brings deep experience across virtually every marketing channel. Nick's data-driven approach helps companies build marketing systems that deliver measurable, predictable growth.</p>
+                            <a href="https://www.linkedin.com/in/nicholasanton/" class="linkedin-link" target="_blank" rel="noopener">
+                                <span>Connect on LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="https://placehold.co/400x500/3F51B5/FFFFFF?text=Otto+Ives" alt="Otto Ives - SEO & Technology Specialist">
+                        </div>
+                        <div class="member-info">
+                            <h2>Otto Ives</h2>
+                            <p class="member-title">SEO & Technology Specialist</p>
+                            <p class="member-bio">Otto brings a unique combination of technical expertise and business acumen to ORBITR. With a Bachelor's in Finance and currently pursuing an MS in IT Management, he specializes in SEO, generative engine optimization (GEO), website development, and AI applications. Otto's analytical background ensures every technical implementation drives measurable business results.</p>
+                            <a href="https://www.linkedin.com/in/william-otto-ives/" class="linkedin-link" target="_blank" rel="noopener">
+                                <span>Connect on LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta-section fade-in" style="background: #FFFFFF; color: #37474F;">
+            <div class="container">
+                <h2 style="color: #0A0E27;">Ready to Transform Your Marketing?</h2>
+                <p class="lead">Let's discuss how our integrated approach can turn your marketing efforts into measurable growth.</p>
+                <a href="/contact" class="btn btn-primary">Start the Conversation</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 style="color: #FFFFFF; margin-bottom: var(--space-lg);">ORBITR</h4>
+                    <p style="color: #C5CAE9; margin-bottom: var(--space-lg);">Turning B2B marketing into measurable growth through integrated systems and precise attribution.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Services</h5>
+                    <a href="/system">Our System</a>
+                    <a href="/services">All Services</a>
+                    <a href="/case-study-fusion-tech">Fusion Tech</a>
+                    <a href="/case-study-ipse">IPSE</a>
+                    <a href="/case-study-vollrath">Vollrath</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Company</h5>
+                    <a href="/team">Team</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                
+                <div>
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Connect</h5>
+                    <p style="color: #C5CAE9; margin-bottom: var(--space-sm);">
+                        <a href="mailto:nick.anton24@gmail.com" style="color: #C5CAE9;">nick.anton24@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="divider" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);"></div>
+            
+            <div class="flex-between" style="flex-direction: column; gap: var(--space-md); text-align: center;">
+                <p class="text-small" style="color: #9FA8DA;">© 2024 ORBITR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var allAnimated = document.querySelectorAll('.fade-in, .fade-left, .fade-right');
+      allAnimated.forEach(function(el) { el.classList.add('visible'); });
+
+      if ('IntersectionObserver' in window) {
+        var belowFold = [];
+        allAnimated.forEach(function(el) {
+          if (el.getBoundingClientRect().top > window.innerHeight) {
+            el.classList.remove('visible');
+            belowFold.push(el);
+          }
+        });
+        if (belowFold.length > 0) {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          belowFold.forEach(function(el) { observer.observe(el); });
+        }
+      }
+
+      var toggle = document.querySelector('.mobile-menu-toggle');
+      var mobileNav = document.querySelector('.mobile-nav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function() { mobileNav.classList.toggle('open'); });
+      }
+
+      var header = document.querySelector('.site-header');
+      if (header) {
+        window.addEventListener('scroll', function() {
+          header.classList.toggle('scrolled', window.scrollY > 10);
+        });
+      }
+    });
+    </script>
+<script src="site-enhancements.js" defer></script>
+</body>
+</html>

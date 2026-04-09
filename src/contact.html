@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - ORBITR</title>
+    <meta name="description" content="Get in touch with ORBITR. Contact us about B2B marketing solutions, integrated systems, and measurable growth strategies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, #0A0E27 0%, #1B2951 50%, #3F51B5 100%);
+            color: var(--color-pure-white);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(63, 81, 181, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .contact-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contact-form-section {
+            background: linear-gradient(180deg, #E8EDF5 0%, #DFE6F0 100%);
+        }
+        
+        .contact-form-wrap {
+            max-width: min(960px, 100%);
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.97);
+            padding: clamp(var(--space-2xl), 4vw, var(--space-4xl));
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(63, 81, 181, 0.22);
+            box-shadow:
+                0 24px 64px rgba(10, 14, 39, 0.07),
+                0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+        }
+        
+        .contact-form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg) var(--space-xl);
+        }
+        
+        @media (min-width: 640px) {
+            .contact-form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .contact-form-grid .form-group-full {
+                grid-column: 1 / -1;
+            }
+        }
+        
+        .contact-form-grid .form-group {
+            margin-bottom: 0;
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-xl);
+        }
+        
+        .contact-form > .btn-primary {
+            margin-top: var(--space-xl);
+            max-width: 360px;
+            margin-left: auto;
+            margin-right: auto;
+            display: inline-flex;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            color: var(--color-text-primary);
+            font-weight: var(--weight-medium);
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-md) var(--space-lg);
+            border: 2px solid var(--color-galaxy-mist);
+            border-radius: var(--radius-md);
+            background: var(--color-pure-white);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            font-size: var(--text-base);
+            transition: var(--transition-normal);
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-orbital-blue);
+            box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 160px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-form {
+                padding: var(--space-2xl);
+            }
+            
+            .contact-hero {
+                min-height: 50vh;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="flex-between">
+                <a href="/" class="logo">ORBITR</a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/system">Our System</a>
+                    <a href="/services">Services</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" id="nav-case-studies-btn">Case studies</button>
+                        <div class="nav-dropdown-menu" role="menu" aria-labelledby="nav-case-studies-btn">
+                            <a href="/case-study-fusion-tech" role="menuitem">Fusion Tech</a>
+                            <a href="/case-study-ipse" role="menuitem">IPSE</a>
+                            <a href="/case-study-vollrath" role="menuitem">Vollrath</a>
+                        </div>
+                    </div>
+                    <a href="/team">Team</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+            
+            <div class="mobile-nav">
+                <a href="/">Home</a>
+                <a href="/system">Our System</a>
+                <a href="/services">Services</a>
+                <span class="mobile-nav-group-label">Case studies</span>
+                <a href="/case-study-fusion-tech" class="mobile-nav-sublink">Fusion Tech</a>
+                <a href="/case-study-ipse" class="mobile-nav-sublink">IPSE</a>
+                <a href="/case-study-vollrath" class="mobile-nav-sublink">Vollrath</a>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-hero fade-in">
+            <div class="container">
+                <div class="contact-content">
+                    <h1 style="color: #FFFFFF; font-size: var(--text-5xl); margin-bottom: var(--space-lg); font-weight: var(--weight-bold);">
+                        Ready to Transform Your Marketing?
+                    </h1>
+                    <p class="lead" style="color: #C5CAE9; max-width: 600px;">
+                        Let's discuss how ORBITR can turn your B2B marketing into a measurable growth engine. 
+                        Get in touch to explore integrated solutions tailored to your goals.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact-form-section fade-in" style="color: #37474F;">
+            <div class="container">
+                <div class="contact-form-wrap">
+                        <form class="contact-form" aria-labelledby="contact-form-title">
+                            <h2 id="contact-form-title" style="color: #0A0E27; margin: 0 0 var(--space-2xl); font-size: clamp(var(--text-xl), 2.5vw, var(--text-3xl)); font-weight: var(--weight-bold); text-align: center; letter-spacing: -0.02em;">Start the Conversation</h2>
+                            <div class="contact-form-grid">
+                                <div class="form-group">
+                                    <label for="name">Full Name</label>
+                                    <input type="text" id="name" name="name" required autocomplete="name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" required autocomplete="email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" name="company" required autocomplete="organization">
+                                </div>
+                                <div class="form-group">
+                                    <label for="role">Your Role</label>
+                                    <select id="role" name="role" required>
+                                        <option value="">Select your role</option>
+                                        <option value="cmo">Chief Marketing Officer</option>
+                                        <option value="marketing-director">Marketing Director</option>
+                                        <option value="marketing-manager">Marketing Manager</option>
+                                        <option value="ceo">CEO / Founder</option>
+                                        <option value="sales-director">Sales Director</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group form-group-full">
+                                    <label for="interest">Primary Interest</label>
+                                    <select id="interest" name="interest" required>
+                                        <option value="">What interests you most?</option>
+                                        <option value="full-system">Complete System Implementation</option>
+                                        <option value="tracking">Marketing Attribution & Tracking</option>
+                                        <option value="seo">SEO & AI Search Optimization</option>
+                                        <option value="paid-media">Paid Media Management</option>
+                                        <option value="consulting">Strategic Consulting</option>
+                                        <option value="other">Other / Not Sure</option>
+                                    </select>
+                                </div>
+                                <div class="form-group form-group-full">
+                                    <label for="message">Tell us about your goals</label>
+                                    <textarea id="message" name="message" placeholder="What marketing challenges are you facing? What would success look like for your team?" required rows="5"></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in" style="background: #FAFBFF; color: #37474F;">
+            <div class="container">
+                <div class="text-center">
+                    <h2 style="color: #0A0E27; margin-bottom: var(--space-lg); font-size: var(--text-4xl);">
+                        What Happens Next?
+                    </h2>
+                    
+                    <div class="grid-3" style="margin-top: var(--space-3xl);">
+                        <div class="card" style="background: #FFFFFF; border: 1px solid rgba(63, 81, 181, 0.12);">
+                            <div style="color: #3F51B5; font-size: var(--text-4xl); font-weight: var(--weight-bold); margin-bottom: var(--space-md);">01</div>
+                            <h3 style="color: #0A0E27; margin-bottom: var(--space-sm);">Discovery Call</h3>
+                            <p style="color: #546E7A;">We'll schedule a 30-minute conversation to understand your current marketing challenges and goals.</p>
+                        </div>
+                        
+                        <div class="card" style="background: #FFFFFF; border: 1px solid rgba(63, 81, 181, 0.12);">
+                            <div style="color: #3F51B5; font-size: var(--text-4xl); font-weight: var(--weight-bold); margin-bottom: var(--space-md);">02</div>
+                            <h3 style="color: #0A0E27; margin-bottom: var(--space-sm);">Strategic Assessment</h3>
+                            <p style="color: #546E7A;">Our team will analyze your current setup and identify the highest-impact opportunities for growth.</p>
+                        </div>
+                        
+                        <div class="card" style="background: #FFFFFF; border: 1px solid rgba(63, 81, 181, 0.12);">
+                            <div style="color: #3F51B5; font-size: var(--text-4xl); font-weight: var(--weight-bold); margin-bottom: var(--space-md);">03</div>
+                            <h3 style="color: #0A0E27; margin-bottom: var(--space-sm);">Custom Proposal</h3>
+                            <p style="color: #546E7A;">You'll receive a detailed plan showing exactly how we'll integrate your marketing systems for measurable results.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: var(--space-3xl);">
+                        <a href="/system" class="btn btn-outline">Learn About Our System</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 style="color: #FFFFFF; margin-bottom: var(--space-lg);">ORBITR</h4>
+                    <p style="color: #C5CAE9; margin-bottom: var(--space-lg);">Turning B2B marketing into measurable growth through integrated systems and precise attribution.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Services</h5>
+                    <a href="/system">Our System</a>
+                    <a href="/services">All Services</a>
+                    <a href="/case-study-fusion-tech">Fusion Tech</a>
+                    <a href="/case-study-ipse">IPSE</a>
+                    <a href="/case-study-vollrath">Vollrath</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Company</h5>
+                    <a href="/team">Team</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                
+                <div>
+                    <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Connect</h5>
+                    <p style="color: #C5CAE9; margin-bottom: var(--space-sm);">
+                        <a href="mailto:nick.anton24@gmail.com" style="color: #C5CAE9;">nick.anton24@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="divider" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);"></div>
+            
+            <div class="flex-between" style="flex-direction: column; gap: var(--space-md); text-align: center;">
+                <p class="text-small" style="color: #9FA8DA;">© 2024 ORBITR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var allAnimated = document.querySelectorAll('.fade-in, .fade-left, .fade-right');
+      allAnimated.forEach(function(el) { el.classList.add('visible'); });
+
+      if ('IntersectionObserver' in window) {
+        var belowFold = [];
+        allAnimated.forEach(function(el) {
+          if (el.getBoundingClientRect().top > window.innerHeight) {
+            el.classList.remove('visible');
+            belowFold.push(el);
+          }
+        });
+        if (belowFold.length > 0) {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          belowFold.forEach(function(el) { observer.observe(el); });
+        }
+      }
+
+      var toggle = document.querySelector('.mobile-menu-toggle');
+      var mobileNav = document.querySelector('.mobile-nav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function() { mobileNav.classList.toggle('open'); });
+      }
+
+      var header = document.querySelector('.site-header');
+      if (header) {
+        window.addEventListener('scroll', function() {
+          header.classList.toggle('scrolled', window.scrollY > 10);
+        });
+      }
+    });
+    </script>
+<script src="site-enhancements.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORBITR - No more guessing. Turn marketing into measurable growth.</title>
+    <meta name="description" content="We help B2B companies align SEO, paid media, AI search, and marketing attribution into one integrated system — driving measurable revenue growth.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0A0E27 0%, #1B2951 50%, #3F51B5 100%);
+            color: #C5CAE9;
+        }
+
+        .hero-section .orb-continuous-ambient {
+            z-index: 2;
+        }
+
+        .hero-section .orbital-decoration {
+            z-index: 3;
+        }
+
+        .hero-section > .container {
+            position: relative;
+            z-index: 4;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: clamp(var(--text-4xl), 5vw, var(--text-6xl));
+            font-weight: var(--weight-bold);
+            margin-bottom: var(--space-lg);
+            background: linear-gradient(135deg, #FFFFFF 0%, #C5CAE9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-xl);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: var(--text-5xl);
+            font-weight: var(--weight-bold);
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+        
+        /* Case study strip — matches other section headings + inset frame */
+        .case-selector-intro {
+            text-align: center;
+            margin: 0 auto var(--space-2xl);
+            max-width: 48rem;
+            padding: 0 var(--space-sm);
+        }
+        .case-selector-intro h2 {
+            color: #0A0E27;
+            font-family: var(--font-display);
+            font-size: var(--text-4xl);
+            font-weight: var(--weight-bold);
+            line-height: 1.15;
+            margin: 0 0 var(--space-sm);
+            letter-spacing: -0.02em;
+        }
+        .case-selector-intro .case-selector-lead {
+            margin: 0;
+            font-size: var(--text-base);
+            color: #546E7A;
+            line-height: var(--leading-relaxed);
+        }
+        .case-selector-frame {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto var(--space-3xl);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .case-selector-strip {
+            display: flex;
+            width: 100%;
+            height: min(58vh, 480px);
+            overflow: hidden;
+            gap: 0;
+        }
+        .case-selector-panel {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 200px;
+            overflow: hidden;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: flex 0.45s ease;
+        }
+        .case-selector-strip:hover .case-selector-panel:not(:hover) {
+            flex: 1 1 0;
+        }
+        .case-selector-strip:hover .case-selector-panel:hover {
+            flex: 4 1 0;
+        }
+        .case-selector-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.45s ease;
+        }
+        .case-selector-panel:hover .case-selector-bg {
+            transform: scale(1.03);
+        }
+        .case-selector-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 14, 39, 0.92) 0%, rgba(10, 14, 39, 0.35) 45%, transparent 72%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.35s ease 0.05s, transform 0.4s ease 0.05s;
+            pointer-events: none;
+        }
+        .case-selector-panel:hover .case-selector-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .case-selector-overlay h3 {
+            color: #FFFFFF;
+            font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
+            font-weight: var(--weight-bold);
+            font-family: var(--font-display);
+            margin: 0 0 var(--space-sm);
+            line-height: 1.15;
+        }
+        .case-selector-overlay p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--text-sm);
+            margin: 0 0 var(--space-md);
+            max-width: 24rem;
+            line-height: var(--leading-relaxed);
+        }
+        .case-selector-cta {
+            display: inline-block;
+            background: #E6C35C;
+            color: #0A0E27;
+            font-weight: var(--weight-bold);
+            font-size: 0.625rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.65rem;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            pointer-events: none;
+            line-height: 1.2;
+        }
+        @media (hover: none), (max-width: 767px) {
+            .case-selector-strip {
+                flex-direction: column;
+                height: auto;
+            }
+            .case-selector-panel,
+            .case-selector-strip:hover .case-selector-panel,
+            .case-selector-strip:hover .case-selector-panel:hover {
+                flex: none !important;
+                height: 280px;
+            }
+            .case-selector-overlay {
+                opacity: 1;
+                transform: none;
+            }
+            .case-selector-cta {
+                pointer-events: auto;
+            }
+            .case-selector-panel .case-selector-bg {
+                transform: none;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .case-selector-panel,
+            .case-selector-bg,
+            .case-selector-overlay {
+                transition: none;
+            }
+            .case-selector-strip:hover .case-selector-panel:hover,
+            .case-selector-strip:hover .case-selector-panel:not(:hover) {
+                flex: 1 1 0;
+            }
+            .case-selector-overlay {
+                opacity: 1;
+                transform: none;
+            }
+        }
+        
+        .orbital-decoration {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: orbit 20s linear infinite;
+        }
+        
+        .orbital-decoration::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes orbit {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-weight: var(--weight-bold);
+            font-size: var(--text-xl);
+            color: var(--color-text-primary);
+            text-decoration: none;
+        }
+        
+        .cta-section {
+            position: relative;
+            overflow: hidden;
+            color: #0A0E27;
+            background: linear-gradient(180deg, #DCE4F2 0%, #C5D0E8 100%);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.6;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(63,81,181,0.08)"/><circle cx="80" cy="40" r="1" fill="rgba(63,81,181,0.05)"/><circle cx="40" cy="80" r="1" fill="rgba(63,81,181,0.06)"/></svg>');
+        }
+
+        .section-compact {
+            padding-top: var(--space-2xl);
+            padding-bottom: var(--space-2xl);
+        }
+
+        .phases-five-wrap {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .phases-five-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .phases-five-grid > .card {
+            grid-column: span 2;
+        }
+
+        .phases-five-grid > .card:nth-child(4) {
+            grid-column: 2 / 4;
+        }
+
+        .phases-five-grid > .card:nth-child(5) {
+            grid-column: 4 / 6;
+        }
+
+        @media (max-width: 900px) {
+            .phases-five-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .phases-five-grid > .card,
+            .phases-five-grid > .card:nth-child(4),
+            .phases-five-grid > .card:nth-child(5) {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .phases-five-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER START -->
+<header class="site-header">
+    <div class="container">
+        <nav class="flex-between">
+            <a href="/" class="logo">ORBITR</a>
+            
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/system">Our System</a>
+                <a href="/services">Services</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" id="nav-case-studies-btn">Case studies</button>
+                    <div class="nav-dropdown-menu" role="menu" aria-labelledby="nav-case-studies-btn">
+                        <a href="/case-study-fusion-tech" role="menuitem">Fusion Tech</a>
+                        <a href="/case-study-ipse" role="menuitem">IPSE</a>
+                        <a href="/case-study-vollrath" role="menuitem">Vollrath</a>
+                    </div>
+                </div>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+        
+        <div class="mobile-nav">
+            <a href="/">Home</a>
+            <a href="/system">Our System</a>
+            <a href="/services">Services</a>
+            <span class="mobile-nav-group-label">Case studies</span>
+            <a href="/case-study-fusion-tech" class="mobile-nav-sublink">Fusion Tech</a>
+            <a href="/case-study-ipse" class="mobile-nav-sublink">IPSE</a>
+            <a href="/case-study-vollrath" class="mobile-nav-sublink">Vollrath</a>
+            <a href="/team">Team</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </div>
+</header>
+<!-- HEADER END -->
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="orb-continuous-ambient" aria-hidden="true"></div>
+        <div class="orbital-decoration"></div>
+        <div class="container fade-in">
+            <div class="hero-content">
+                <h1 class="hero-title">No more guessing. Turn marketing into measurable growth.</h1>
+                <p class="lead" style="color: #C5CAE9;">We help B2B companies align SEO, paid media, AI search, and marketing attribution into one integrated system — driving measurable revenue growth.</p>
+                <div style="margin-top: var(--space-2xl); display: flex; gap: var(--space-lg); justify-content: center; flex-wrap: wrap;">
+                    <a href="/contact" class="btn btn-primary">Start Your Growth Journey</a>
+                    <a href="/system" class="btn btn-outline" style="border-color: #C5CAE9; color: #C5CAE9;">Learn Our System</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Overview -->
+    <section class="section section-compact fade-in" style="background: #FFFFFF; color: #37474F;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: var(--space-2xl);">
+                <h2 style="color: #0A0E27;">Five Phases. Measurable Results.</h2>
+                <p class="lead" style="margin-bottom: 0;">Our proven methodology transforms fragmented marketing efforts into a unified growth engine.</p>
+            </div>
+            
+            <div class="phases-five-wrap phases-five-grid">
+                <div class="card fade-left">
+                    <div style="margin-bottom: var(--space-lg);">
+                        <span class="text-mono" style="color: #3F51B5;">01</span>
+                    </div>
+                    <h3 style="color: #0A0E27;">Identify</h3>
+                    <p>Highest-impact growth opportunities across Organic Search, Generative AI, and Paid Media</p>
+                </div>
+                
+                <div class="card fade-left">
+                    <div style="margin-bottom: var(--space-lg);">
+                        <span class="text-mono" style="color: #3F51B5;">02</span>
+                    </div>
+                    <h3 style="color: #0A0E27;">Build</h3>
+                    <p>A clean foundation with precise conversion tracking and attribution</p>
+                </div>
+                
+                <div class="card fade-left">
+                    <div style="margin-bottom: var(--space-lg);">
+                        <span class="text-mono" style="color: #3F51B5;">03</span>
+                    </div>
+                    <h3 style="color: #0A0E27;">Capture</h3>
+                    <p>High-intent demand from potential customers already seeking your solutions</p>
+                </div>
+                
+                <div class="card fade-right">
+                    <div style="margin-bottom: var(--space-lg);">
+                        <span class="text-mono" style="color: #3F51B5;">04</span>
+                    </div>
+                    <h3 style="color: #0A0E27;">Compound</h3>
+                    <p>Long-term visibility across Search Engines & Generative Engine platforms</p>
+                </div>
+                
+                <div class="card fade-right">
+                    <div style="margin-bottom: var(--space-lg);">
+                        <span class="text-mono" style="color: #3F51B5;">05</span>
+                    </div>
+                    <h3 style="color: #0A0E27;">Deliver</h3>
+                    <p>Measurable results that tie directly to revenue generation</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: var(--space-2xl);">
+                <a href="/system" class="btn btn-secondary">Explore The Full System</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Stats -->
+    <section id="stats-section" class="section section-compact fade-in" style="background: #E8EAF6; color: #37474F;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: var(--space-2xl);">
+                <h2 style="color: #0A0E27;">Proven Impact Across Industries</h2>
+                <p class="lead" style="margin-bottom: 0;">Real results from integrated marketing systems</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="fade-left">
+                    <span class="stat-number js-count-up" style="color: #3F51B5;" data-target="247" data-suffix="%">0%</span>
+                    <p>Average increase in qualified leads</p>
+                </div>
+                
+                <div class="fade-left">
+                    <span class="stat-number js-count-up" style="color: #3F51B5;" data-target="89" data-suffix="%">0%</span>
+                    <p>Improvement in attribution accuracy</p>
+                </div>
+                
+                <div class="fade-right">
+                    <span class="stat-number js-count-up" style="color: #3F51B5;" data-target="156" data-suffix="%">0%</span>
+                    <p>ROI increase from unified campaigns</p>
+                </div>
+                
+                <div class="fade-right">
+                    <span class="stat-number js-count-up" style="color: #3F51B5;" data-target="3.2" data-suffix="x" data-decimals="1">0x</span>
+                    <p>Faster time to revenue impact</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive case study selector -->
+    <section id="case-selector" class="section section-compact fade-in" style="background: #FFFFFF; color: #37474F;">
+        <div class="container">
+            <header class="case-selector-intro fade-in">
+                <h2>When every channel reports to the same truth.</h2>
+                <p class="case-selector-lead">Hover to preview — click through for the full story.</p>
+            </header>
+            <div class="case-selector-frame">
+            <div class="case-selector-strip" aria-label="Case studies">
+                <a href="/case-study-ipse" class="case-selector-panel fade-left">
+                    <span class="case-selector-bg" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80');" role="img" aria-label="Analytics and laptop workspace"></span>
+                    <span class="case-selector-overlay">
+                        <h3>IPSE Growth Engine</h3>
+                        <p>Making programs easier to find for working professionals.</p>
+                        <span class="case-selector-cta">Read case study</span>
+                    </span>
+                </a>
+                <a href="/case-study-vollrath" class="case-selector-panel fade-in">
+                    <span class="case-selector-bg" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1400&q=80'); filter: grayscale(100%);" role="img" aria-label="Team collaboration"></span>
+                    <span class="case-selector-overlay">
+                        <h3>Vollrath Attribution Stack</h3>
+                        <p>From touchpoint chaos to ROI leadership can trust.</p>
+                        <span class="case-selector-cta">Read case study</span>
+                    </span>
+                </a>
+                <a href="/case-study-fusion-tech" class="case-selector-panel fade-right">
+                    <span class="case-selector-bg" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1400&q=80');" role="img" aria-label="Industrial manufacturing floor"></span>
+                    <span class="case-selector-overlay">
+                        <h3>Fusion Tech Pipeline</h3>
+                        <p>Industrial demand, measured end to end.</p>
+                        <span class="case-selector-cta">Read case study</span>
+                    </span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="cta-section section section-compact fade-in">
+        <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto; position: relative;">
+                <h2 style="color: #0A0E27; margin-bottom: var(--space-lg);">Ready to turn marketing guesswork into measurable growth?</h2>
+                <p class="lead" style="color: #37474F; margin-bottom: var(--space-2xl);">Let's build your integrated marketing system. Start with a free growth assessment.</p>
+                <div style="display: flex; gap: var(--space-lg); justify-content: center; flex-wrap: wrap;">
+                    <a href="/contact" class="btn btn-primary">Get Your Free Assessment</a>
+                    <a href="/services" class="btn btn-outline">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER START -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4 style="color: #FFFFFF; margin-bottom: var(--space-lg);">ORBITR</h4>
+                <p style="color: #C5CAE9; margin-bottom: var(--space-lg);">Turning B2B marketing into measurable growth through integrated systems and precise attribution.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Services</h5>
+                <a href="/system">Our System</a>
+                <a href="/services">All Services</a>
+                <a href="/case-study-fusion-tech">Fusion Tech</a>
+                <a href="/case-study-ipse">IPSE</a>
+                <a href="/case-study-vollrath">Vollrath</a>
+            </div>
+            
+            <div class="footer-links">
+                <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Company</h5>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+            
+            <div>
+                <h5 style="color: #FFFFFF; margin-bottom: var(--space-md);">Connect</h5>
+                <p style="color: #C5CAE9; margin-bottom: var(--space-sm);">
+                    <a href="mailto:nick.anton24@gmail.com" style="color: #C5CAE9;">nick.anton24@gmail.com</a>
+                </p>
+            </div>
+        </div>
+        
+        <div class="divider" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);"></div>
+        
+        <div class="flex-between" style="flex-direction: column; gap: var(--space-md); text-align: center;">
+            <p class="text-small" style="color: #9FA8DA;">© 2024 ORBITR. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<!-- FOOTER END -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var allAnimated = document.querySelectorAll('.fade-in, .fade-left, .fade-right');
+  allAnimated.forEach(function(el) { el.classList.add('visible'); });
+
+  if ('IntersectionObserver' in window) {
+    var belowFold = [];
+    allAnimated.forEach(function(el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.remove('visible');
+        belowFold.push(el);
+      }
+    });
+    if (belowFold.length > 0) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      belowFold.forEach(function(el) { observer.observe(el); });
+    }
+  }
+
+  var toggle = document.querySelector('.mobile-menu-toggle');
+  var mobileNav = document.querySelector('.mobile-nav');
+  if (toggle && mobileNav) {
+    toggle.addEventListener('click', function() { mobileNav.classList.toggle('open'); });
+  }
+
+  var header = document.querySelector('.site-header');
+  if (header) {
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  }
+
+  var statsSection = document.getElementById('stats-section');
+  var countEls = document.querySelectorAll('.js-count-up');
+  if (statsSection && countEls.length && 'IntersectionObserver' in window) {
+    var counted = false;
+    function runCountUp() {
+      if (counted) return;
+      counted = true;
+      countEls.forEach(function(el) {
+        var target = parseFloat(el.getAttribute('data-target'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        var decimals = parseInt(el.getAttribute('data-decimals'), 10);
+        if (isNaN(decimals)) decimals = Number.isInteger(target) ? 0 : 1;
+        var duration = 1400;
+        var start = performance.now();
+        function tick(now) {
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var val = t >= 1 ? target : target * eased;
+          var text = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+          el.textContent = text + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+    var statObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          runCountUp();
+          statObs.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+    statObs.observe(statsSection);
+  }
+});
+</script>
+<script src="site-enhancements.js" defer></script>
+
+</body>
+</html>
